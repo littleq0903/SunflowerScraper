@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 16px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    h1 {
+      margin: 0 0 16px 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #startBtn {
+      background: #4CAF50;
+      color: white;
+    }
+
+    #startBtn:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    }
+
+    #stopBtn {
+      background: #f44336;
+      color: white;
+    }
+
+    #stopBtn:hover {
+      background: #da190b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+    }
+
+    #stopBtn:disabled,
+    #startBtn:disabled {
+      background: rgba(255, 255, 255, 0.3);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .status {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .status strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .emoji {
+      font-size: 18px;
+      margin-right: 6px;
+    }
+
+    .instruction {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <h1><span class="emoji">🌻</span>Sunflower Scraper</h1>
+
+  <div class="container">
+    <h2 style="font-size: 16px; margin: 0 0 12px 0;"><span class="emoji">📊</span>Stream Info</h2>
+    <div style="font-size: 13px; line-height: 1.8;">
+      <div><strong>First Segment:</strong> <span id="firstSegment">—</span></div>
+      <div><strong>Latest Segment:</strong> <span id="latestSegment">—</span></div>
+      <div><strong>Duration/Segment:</strong> ~<span id="segmentDuration">—</span> sec</div>
+    </div>
+    <button id="resetBtn"
+      style="background: rgba(255,255,255,0.2); margin-top: 8px; padding: 8px; font-size: 12px;"><span
+        class="emoji">🔄</span>Reset Stats</button>
+  </div>
+
+  <div class="container">
+    <button id="startBtn"><span class="emoji">▶️</span>Start Capturing</button>
+    <button id="stopBtn" disabled><span class="emoji">⏹️</span>Stop Capturing</button>
+  </div>
+
+  <div class="status" id="status">
+    <strong>Status:</strong>
+    <span id="statusText">Ready to capture</span><br>
+    <strong>Captured:</strong>
+    <span id="capturedCount">0</span> segments
+  </div>
+
+  <div class="container" style="background: rgba(76, 175, 80, 0.15);">
+    <h2 style="font-size: 16px; margin: 0 0 12px 0;"><span class="emoji">🔗</span>Combine Videos</h2>
+    <div
+      style="font-size: 11px; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 6px; font-family: 'Consolas', monospace; word-wrap: break-word; margin-bottom: 8px;">
+      cd $env:USERPROFILE\Downloads\rhombus_segments<br>
+      Get-ChildItem seg_*.m4v | Sort-Object Name | ForEach-Object { "file '$($_.FullName)'" } | Out-File -Encoding ASCII
+      filelist.txt<br>
+      C:\Users\littl\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe -f concat -safe 0 -i filelist.txt -c copy
+      output.mp4
+    </div>
+    <button id="copyBtn"
+      style="background: #4CAF50; color: white; width: 100%; padding: 10px; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600;">
+      <span class="emoji">📋</span>Copy Command
+    </button>
+  </div>
+
+  <div class="instruction">
+    <strong>📝 Instructions:</strong><br>
+    1. Click "Start Capturing"<br>
+    2. Play the video on the Rhombus page<br>
+    3. All segments will auto-download to: Downloads/rhombus_segments/<br>
+    4. Click "Stop" when done<br>
+    5. Use the "Copy Command" button above to combine videos
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

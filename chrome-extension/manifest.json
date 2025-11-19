@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Sunflower Scraper - Rhombus Video Downloader",
+  "version": "1.0",
+  "description": "Captures and downloads Rhombus video segments",
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "storage",
+    "downloads.shelf"
+  ],
+  "host_permissions": [
+    "https://*.dash.rhombussystems.com/*",
+    "https://console.rhombussystems.com/*",
+    "https://web.rhombussystems.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
